@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacha | Financial Executive Portfolio</title>
+    <style>
+        :root {
+            --primary: #0f172a; /* Deep Slate */
+            --accent: #2563eb;  /* Professional Blue */
+            --text-dark: #334155;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+            color: var(--text-light);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.05em;
+        }
+
+        header p.subtitle {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .tagline {
+            background: rgba(37, 99, 235, 0.2);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            display: inline-block;
+            text-align: left;
+            max-width: 700px;
+            font-size: 1.05rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background-color: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-card ul {
+            list-style-type: none;
+        }
+
+        .skill-card li {
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            color: #475569;
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .job-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .job-title h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .job-company {
+            font-size: 1.05rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .job-date {
+            font-size: 0.95rem;
+            color: #64748b;
+            font-weight: 500;
+            background: var(--bg-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .job-details {
+            list-style-position: outside;
+            padding-left: 1.2rem;
+        }
+
+        .job-details li {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Education & Credentials */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .edu-grid { grid-template-columns: 1fr; }
+            .job-header { flex-direction: column; }
+            .job-date { margin-top: 0.5rem; }
+        }
+
+        .edu-card {
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .edu-card h3 {
+            color: var(--primary);
+            font-size: 1.15rem;
+        }
+
+        .edu-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section / Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin: 0 1rem;
+            border-bottom: 1px dashed var(--accent);
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO HEADER -->
+    <header>
+        <div class="hero-container">
+            <h1>Vacha</h1>
+            <p class="subtitle">Chartered Accountant & Corporate Controller</p>
+            <div class="tagline">
+                <strong>My Philosophy:</strong> I am a strong believer in financial automation—building robust, repeatable processes that last and scale effortlessly with corporate growth. By streamlining the routine, I ensure executive teams can focus entirely on strategic high-growth challenges.
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- CORE SKILLS -->
+        <section id="skills">
+            <h2>Technical & Transferable Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Financial Leadership</h3>
+                    <ul>
+                        <li>Budgeting & Forecasting ($30M+)</li>
+                        <li>Variance & Margin Analysis</li>
+                        <li>Risk Assessment & Mitigation</li>
+                        <li>M&A Financial Synergies</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Systems & ERP</h3>
+                    <ul>
+                        <li>NetSuite & SAP</li>
+                        <li>SAGE & QuickBooks</li>
+                        <li>Tableau Data Dashboards</li>
+                        <li>ERP Implementation & Reform</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Compliance & Governance</h3>
+                    <ul>
+                        <li>IFRS 15 & Canadian GAAP</li>
+                        <li>Multi-Company Reconciliations</li>
+                        <li>Year-End Audit Coordination</li>
+                        <li>Government Grant Management</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+
+                <!-- JOB 1 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            <h3>Financial Controller</h3>
+                            <div class="job-company">NSCAD University <span style="color:#64748b; font-weight:normal;">| Halifax, NS</span></div>
+                        </div>
+                        <span class="job-date">Jan 2024 - Present</span>
+                    </div>
+                    <ul class="job-details">
+                        <li>Prepare and manage a $21 million operational budget while delivering critical insights for Senior Leadership, Risk Assessment, and Procurement teams.</li>
+                        <li>Direct quarterly financial statement preparation, variance analysis versus budget/prior years, and serve as primary liaison for year-end corporate audits.</li>
+                        <li>Evaluate and recommend systemic improvements to internal controls, institutional investment activities, and school compliance policies.</li>
+                        <li>Oversee regulatory filings (HST, payroll remittances, taxable benefits) and ensure compliance constraints are met for various government grants and donor funding.</li>
+                    </ul>
+                </div>
+
+                <!-- JOB 2 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            <h3>Corporate Controller</h3>
+                            <div class="job-company">Wacky’s Flooring Group <span style="color:#64748b; font-weight:normal;">| Dartmouth, NS</span></div>
+                        </div>
+                        <span class="job-date">Jan 2018 - Dec 2023</span>
+                    </div>
+                    <ul class="job-details">
+                        <li>Successfully drove full-scale ERP system implementation across core business functions including inventory, procurement, and CRM to achieve optimized corporate workflows.</li>
+                        <li>Managed and deployed a $30 million budget with detailed divisional cost variance tracking across multiple corporate entities under IFRS 15 and Canadian GAAP.</li>
+                        <li>Evaluated financial impacts and organizational synergy growth during labor unit M&A operations.</li>
+                        <li>Prepared and presented quarterly executive financial reports and interactive Tableau dashboards directly to board members.</li>
+                    </ul>
+                </div>
+
+                <!-- JOB 3 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            <h3>Senior Accountant</h3>
+                            <div class="job-company">Grewal Group of Companies <span style="color:#64748b; font-weight:normal;">| Nova Scotia</span></div>
+                        </div>
+                        <span class="job-date">Mar 2017 - Jan 2018</span>
+                    </div>
+                    <ul class="job-details">
+                        <li>Drafted comprehensive annual budgets and 3-year strategic financial outlook models for a regional private college network.</li>
+                        <li>Constructed cash flow forecasting templates to safeguard daily operational capital and optimize fund balances.</li>
+                        <li>Established standard operating procedures (SOPs) for monthly audits to significantly smooth the financial close cycle.</li>
+                    </ul>
+                </div>
+
+                <!-- JOB 4 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            <h3>Finance Manager / Senior Accountant</h3>
+                            <div class="job-company">Cadila Healthcare Limited <span style="color:#64748b; font-weight:normal;">| India</span></div>
+                        </div>
+                        <span class="job-date">Jun 2012 - Dec 2016</span>
+                    </div>
+                    <ul class="job-details">
+                        <li>Evaluated diverse corporate investment portfolios with reference to risk management parameters and projected ROI.</li>
+                        <li>Engineered process advancements that automated repetitive record-keeping, capturing a 30% reduction in processing cycle times.</li>
+                        <li>Managed complex corporate tax audits, statutory books updates, and scrutiny assessments for public, private, and trust structures.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <h2>Education & Credentials</h2>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h3>Chartered Accountant (CA)</h3>
+                    <p>Institute of Chartered Accountants of India | 2011</p>
+                </div>
+                <div class="edu-card">
+                    <h3>Master of Commerce (M.Com)</h3>
+                    <p>Gujarat University | 2011</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER / CONTACT -->
+    <footer>
+        <div class="contact-info">
+            <p style="margin-bottom: 1rem; font-size: 1.1rem; color: #cbd5e1;">Let's Connect</p>
+            <a href="mailto:your.email@example.com">your.email@example.com</a>
+            <a href="tel:+19020000000">Halifax, NS</a>
+        </div>
+        <p style="font-size: 0.85rem; color: #64748b;">&copy; 2026 Vacha. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
